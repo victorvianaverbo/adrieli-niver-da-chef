@@ -1,0 +1,13 @@
+# Local Netlify folder
+.netlify
+
+# Sistema
+.DS_Store
+__MACOSX/
+Thumbs.db
+
+# Dependencias
+node_modules/
+
+# Logs
+*.log

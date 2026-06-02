@@ -1,0 +1,295 @@
+/* ==========================================
+   NIVER DA CHEF - LISTA VIP (Captura)
+   Fontes: Fraunces + Outfit
+   Paleta: off-white / preto / dourado
+   ========================================== */
+
+:root {
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+
+  --color-bg: #f7f4ef;
+  --color-ink: #111010;
+  --color-ink-soft: #3a3735;
+  --color-text-muted: #8a847c;
+  --color-border: #e3ddd2;
+
+  /* Dourado */
+  --gold-1: #e9cf94;
+  --gold-2: #c9a24b;
+  --gold-3: #9a7426;
+  --gold-grad: linear-gradient(100deg, #b8893b 0%, #e8cd86 45%, #c9a24b 75%, #a07a2e 100%);
+
+  --color-primary: var(--gold-2);
+  --color-error: #c0392b;
+  --color-success: #1e8a5a;
+
+  --container-px: clamp(1.1rem, 5vw, 2rem);
+  --container-max: 1180px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); line-height: 1.05; font-weight: 600; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; }
+button { cursor: pointer; border: none; background: none; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+.container {
+  width: 100%; max-width: var(--container-max);
+  margin: 0 auto; padding-inline: var(--container-px);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.gold {
+  background: var(--gold-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+
+/* ==========================================
+   TOPBAR (marquee dourado)
+   ========================================== */
+.topbar {
+  background: var(--color-ink);
+  overflow: hidden;
+  border-bottom: 1px solid rgba(201,162,75,.35);
+}
+.topbar__track {
+  display: flex; align-items: center; gap: 1.1rem;
+  white-space: nowrap; width: max-content;
+  padding: .55rem 0;
+  animation: marquee 24s linear infinite;
+}
+.topbar__track span {
+  font-size: .72rem; letter-spacing: .28em; font-weight: 600;
+  background: var(--gold-grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.topbar__track i {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold-2); opacity: .7; flex: none;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ==========================================
+   HERO - Hero Dominante + Imagem Fullbleed
+   ========================================== */
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, #fbf9f5 0%, var(--color-bg) 100%);
+}
+.hero__img {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+.hero__scroll {
+  position: absolute; left: 50%; bottom: 14px; translate: -50% 0;
+  width: 34px; height: 52px; border: 1.5px solid rgba(17,16,16,.35);
+  border-radius: 20px; display: grid; place-items: start center; padding-top: 9px;
+}
+.hero__scroll span {
+  width: 4px; height: 9px; border-radius: 4px; background: var(--gold-2);
+  animation: scrolldot 1.6s ease-in-out infinite;
+}
+@keyframes scrolldot { 0%,100%{ transform: translateY(0); opacity:1 } 60%{ transform: translateY(14px); opacity:.2 } }
+
+/* ==========================================
+   CAPTURA - Split Assimetrico + Glassmorphism
+   ========================================== */
+.capture {
+  position: relative;
+  background: radial-gradient(120% 90% at 80% 0%, #1b1916 0%, #0d0c0b 55%, #080807 100%);
+  color: #f3ede1;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  overflow: hidden;
+}
+.capture__glow {
+  position: absolute; inset: auto auto -20% -10%;
+  width: 60vw; height: 60vw; max-width: 620px; max-height: 620px;
+  background: radial-gradient(circle, rgba(201,162,75,.22), transparent 65%);
+  filter: blur(10px); pointer-events: none;
+}
+.capture__inner {
+  position: relative; z-index: 1;
+  width: 100%; max-width: var(--container-max); margin: 0 auto;
+  padding-inline: var(--container-px);
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+}
+
+.eyebrow {
+  display: inline-block; font-size: .74rem; letter-spacing: .26em;
+  font-weight: 600; text-transform: uppercase; color: var(--gold-1);
+  padding: .4rem .9rem; border: 1px solid rgba(201,162,75,.4);
+  border-radius: 100px; margin-bottom: 1.4rem;
+}
+.capture__title {
+  font-size: clamp(2.1rem, 5.6vw, 3.6rem);
+  font-weight: 600; letter-spacing: -.01em; line-height: 1.02;
+  color: #fbf5e9;
+}
+.capture__title .gold { font-style: italic; font-weight: 700; }
+.capture__sub {
+  margin-top: 1.1rem; font-size: clamp(1rem, 1.6vw, 1.15rem);
+  color: #c9bfac; max-width: 30ch;
+}
+
+/* Badge de data */
+.date-badge {
+  margin-top: 1.6rem; display: inline-flex; align-items: center; gap: .9rem;
+  padding: .6rem 1.1rem .6rem .8rem; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(233,207,148,.12), rgba(233,207,148,.04));
+  border: 1px solid rgba(233,207,148,.32);
+}
+.date-badge__label {
+  font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+  color: #b7ad9a; max-width: 6.5rem; line-height: 1.2; font-weight: 500;
+}
+.date-badge__day {
+  font-family: var(--font-heading); font-weight: 900; font-size: 2.2rem;
+  line-height: 1; background: var(--gold-grad);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.date-badge__day small { font-size: 1rem; font-weight: 700; }
+
+.perks {
+  margin-top: 2rem; display: grid; gap: .65rem; max-width: 30rem;
+}
+.perks li {
+  display: flex; align-items: center; gap: .9rem;
+  font-size: 1rem; font-weight: 500; color: #ede5d6;
+  padding: .55rem 0; border-bottom: 1px solid rgba(201,162,75,.16);
+}
+.perks__mark {
+  font-family: var(--font-heading); font-style: italic; font-weight: 700;
+  font-size: 1rem; color: var(--gold-2); flex: none; width: 1.7rem;
+}
+
+/* --- Card do formulario (Glassmorphism) --- */
+.capture__form-wrap { width: 100%; }
+.form-card {
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(233,207,148,.28);
+  border-radius: 20px;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  box-shadow: 0 30px 60px -25px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.form-card__title {
+  font-family: var(--font-heading); font-weight: 600; font-style: italic;
+  font-size: 1.35rem; margin-bottom: 1.3rem; color: #fbf5e9; text-align: center;
+}
+
+.form-group { margin-bottom: .9rem; }
+.form-label {
+  display: block; margin-bottom: .4rem; font-size: .8rem;
+  font-weight: 500; letter-spacing: .04em; color: #b7ad9a;
+}
+.form-input {
+  width: 100%; padding: .85rem 1rem;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(233,207,148,.22);
+  border-radius: 12px; color: #f5efe2; font-size: 1rem;
+  transition: border-color .2s, box-shadow .2s, background .2s;
+}
+.form-input::placeholder { color: #7d7567; }
+.form-input:focus {
+  outline: none; border-color: var(--gold-2); background: rgba(0,0,0,.4);
+  box-shadow: 0 0 0 3px rgba(201,162,75,.18);
+}
+.form-input.error { border-color: var(--color-error); }
+
+.form-feedback {
+  padding: .7rem 1rem; border-radius: 10px; margin-bottom: .9rem;
+  display: none; font-size: .9rem;
+}
+.form-feedback.success { display: block; background: rgba(30,138,90,.18); color: #8ce0b6; border: 1px solid rgba(30,138,90,.4); }
+.form-feedback.error { display: block; background: rgba(192,57,43,.18); color: #f0a89f; border: 1px solid rgba(192,57,43,.4); }
+
+/* --- Botao (Hover Lift) --- */
+.btn {
+  width: 100%; margin-top: .4rem;
+  padding: 1rem 1.5rem; border-radius: 12px;
+  font-family: var(--font-body); font-weight: 700; font-size: 1.02rem;
+  letter-spacing: .06em; color: #1a1305;
+  background: var(--gold-grad); background-size: 180% 100%; background-position: 0% 50%;
+  box-shadow: 0 14px 30px -12px rgba(201,162,75,.6);
+  transition: transform .25s ease, box-shadow .25s ease, background-position .5s ease;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  background-position: 100% 50%;
+  box-shadow: 0 22px 44px -14px rgba(201,162,75,.75);
+}
+.btn:active { transform: translateY(-1px); }
+
+.form-note {
+  margin-top: .9rem; text-align: center; font-size: .78rem;
+  color: #948b7b; line-height: 1.4;
+}
+
+/* intl-tel-input em tema escuro */
+.iti { width: 100%; }
+.iti__country-list { z-index: 100; color: #111; }
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+  background: var(--color-ink); color: #8b857a;
+  padding: 2rem 0; text-align: center;
+}
+.footer p { font-size: .82rem; letter-spacing: .02em; }
+
+/* ==========================================
+   RESPONSIVO
+   ========================================== */
+@media (max-width: 860px) {
+  .capture__inner { grid-template-columns: 1fr; gap: 2.2rem; }
+  .capture__copy { text-align: center; }
+  .eyebrow { margin-inline: auto; }
+  .perks { margin-inline: auto; }
+  .capture__sub { margin-inline: auto; }
+  .date-badge { margin-inline: auto; }
+}
+
+@media (max-width: 600px) {
+  .topbar__track span { font-size: .64rem; letter-spacing: .2em; }
+  .hero__scroll { display: none; }
+  .capture { padding-block: 3rem 3.5rem; }
+  .capture__title { font-size: clamp(1.85rem, 9vw, 2.5rem); }
+  .perks li { font-size: .94rem; }
+  .form-card { padding: 1.3rem 1.1rem; border-radius: 16px; }
+  .date-badge__day { font-size: 1.9rem; }
+}
+
+@media (max-width: 380px) {
+  .capture__title { font-size: 1.7rem; }
+  .perks__mark { width: 1.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
+  }
+}

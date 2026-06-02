@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Niver da Chef | Lista VIP - Adriéli Aguiar</title>
+  <meta name="description" content="Entre na lista VIP do Niver da Chef e receba as ofertas primeiro. Descontos de até 50% e presentes exclusivos.">
+
+  <meta property="og:title" content="Niver da Chef | Lista VIP - Adriéli Aguiar">
+  <meta property="og:description" content="Entre na lista VIP e receba as ofertas primeiro. Até 50% OFF e presentes exclusivos.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/chef-hero.jpg">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/css/intlTelInput.css">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/intl-tel-input@24.6.0/build/js/intlTelInput.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Faixa superior -->
+  <div class="topbar">
+    <div class="topbar__track">
+      <span>LISTA VIP</span><i></i><span>NIVER DA CHEF</span><i></i><span>ATÉ 40% OFF</span><i></i><span>09/06</span><i></i><span>PRESENTES EXCLUSIVOS</span><i></i>
+      <span>LISTA VIP</span><i></i><span>NIVER DA CHEF</span><i></i><span>ATÉ 40% OFF</span><i></i><span>09/06</span><i></i><span>PRESENTES EXCLUSIVOS</span><i></i>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- HERO: Hero Dominante + Imagem Fullbleed -->
+    <header class="hero">
+      <h1 class="sr-only">Niver da Chef - Entre na lista VIP e receba as ofertas primeiro</h1>
+      <img class="hero__img" src="images/chef-hero.jpg"
+           alt="Adriéli Aguiar segurando bolo de 40 anos - Niver da Chef" fetchpriority="high">
+      <a href="#vip" class="hero__scroll" aria-label="Ir para o cadastro">
+        <span></span>
+      </a>
+    </header>
+
+    <!-- CAPTURA: Split Assimetrico + Glassmorphism -->
+    <section id="vip" class="capture">
+      <div class="capture__glow" aria-hidden="true"></div>
+      <div class="capture__inner">
+
+        <div class="capture__copy" data-aos="fade-up">
+          <p class="eyebrow">Aniversário de 40 anos da Chef</p>
+          <h2 class="capture__title">
+            Entre na lista <span class="gold">VIP</span><br>e receba as ofertas <span class="gold">primeiro</span>
+          </h2>
+          <p class="capture__sub">Descontos de até 40% e presentes exclusivos para quem entrar agora.</p>
+
+          <div class="date-badge">
+            <span class="date-badge__label">Marque na agenda</span>
+            <span class="date-badge__day">09<small>/06</small></span>
+          </div>
+
+          <ul class="perks">
+            <li><span class="perks__mark">01</span> Até 50% OFF nos produtos</li>
+            <li><span class="perks__mark">02</span> Brindes exclusivos nas compras</li>
+            <li><span class="perks__mark">03</span> Lives e sorteios só para VIPs</li>
+            <li><span class="perks__mark">04</span> Acesso antecipado às ofertas</li>
+          </ul>
+        </div>
+
+        <div class="capture__form-wrap" data-aos="fade-up" data-aos-delay="120">
+          <div class="form-card">
+            <p class="form-card__title">Garanta seu acesso VIP</p>
+
+            <form name="vip" method="POST" action="../pagina-obrigado/index.html" data-netlify="true" netlify-honeypot="bot-field" data-form>
+              <input type="hidden" name="form-name" value="vip">
+              <p hidden><label>Não preencha: <input name="bot-field"></label></p>
+
+              <div class="form-group">
+                <label class="form-label" for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" class="form-input" required autocomplete="name" placeholder="Seu nome">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">E-mail</label>
+                <input type="email" id="email" name="email" class="form-input" required autocomplete="email" placeholder="seu@email.com">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="telefone">WhatsApp</label>
+                <input type="tel" id="telefone" name="telefone" class="form-input" required autocomplete="tel" placeholder="(00) 00000-0000">
+              </div>
+
+              <div class="form-feedback"></div>
+              <button type="submit" class="btn">QUERO SER VIP</button>
+              <p class="form-note">Vagas limitadas. As ofertas vão primeiro para a lista VIP.</p>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Adriéli Aguiar &middot; Aguiar Professional. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
